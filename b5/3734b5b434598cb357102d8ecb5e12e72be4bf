@@ -1,0 +1,20 @@
+apps/web/package.json
+  h_c20bab6e9a2613 71
+apps/web/src/app/blog/page.tsx
+  h_c20bab6e9a2613 9,37-40
+apps/web/src/app/blog/short-posts.tsx
+  h_c20bab6e9a2613 1-32
+bun.lock
+  h_c20bab6e9a2613 68,1678-1679,1820-1821
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b53734b5b434598cb357102d8ecb5e12e72be4bf",
+  "prompts": {},
+  "humans": {
+    "h_c20bab6e9a2613": {
+      "author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
