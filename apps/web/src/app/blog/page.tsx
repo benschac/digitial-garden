@@ -6,6 +6,7 @@ import { getBlogPosts } from "@/lib/content";
 import { BlogPostList } from "./blog-post-list";
 import { BlogTransition } from "./blog-transition";
 import styles from "./index-styles";
+import { ShortPosts } from "./short-posts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
@@ -33,7 +34,10 @@ const BlogIndexPage = async () => {
                 Blog
               </Typography>
             </div>
-            <BlogPostList posts={posts} />
+            <div className="grid min-w-0 gap-12">
+              <ShortPosts />
+              <BlogPostList posts={posts} />
+            </div>
           </div>
         </div>
       </Typography>
