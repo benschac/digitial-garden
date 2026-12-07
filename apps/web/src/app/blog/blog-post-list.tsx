@@ -10,51 +10,62 @@ import { ArticleSurface } from "./article-surface";
 import { matchesBlogPost } from "./blog-filter";
 import styles from "./index-styles";
 
-export const BlogPostList = ({ posts }: { posts: readonly PostSummary[] }) => {
+export const BlogPostList = ({
+  posts,
+  showSearch = false,
+}: {
+  posts: readonly PostSummary[];
+  showSearch?: boolean;
+}) => {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const filteredPosts = posts.filter((post) => matchesBlogPost(post, query));
+
+  const filteredPosts = showSearch
+    ? posts.filter((post) => matchesBlogPost(post, query))
+    : posts;
 
   return (
     <div className={styles.listColumn}>
-      <div className={styles.filter}>
-        <label htmlFor="blog-search" className={styles.filterLabel}>
-          Search articles
-        </label>
-        <div className={styles.filterControls}>
-          <input
-            ref={inputRef}
-            id="blog-search"
-            type="search"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.currentTarget.value);
-            }}
-            aria-controls="posts"
-            className={styles.searchInput}
-            placeholder="Search titles and summaries"
-          />
-          <button
-            type="button"
-            disabled={query.length === 0}
-            onClick={() => {
-              setQuery("");
-              inputRef.current?.focus();
-            }}
-            className={styles.clearButton}
+      {showSearch ? (
+        <div className={styles.filter}>
+          <label htmlFor="blog-search" className={styles.filterLabel}>
+            Search articles
+          </label>
+          <div className={styles.filterControls}>
+            <input
+              ref={inputRef}
+              id="blog-search"
+              type="search"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.currentTarget.value);
+              }}
+              aria-controls="posts"
+              className={styles.searchInput}
+              placeholder="Search titles and summaries"
+            />
+            <button
+              type="button"
+              disabled={query.length === 0}
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+              className={styles.clearButton}
+            >
+              Clear
+            </button>
+          </div>
+          <output
+            htmlFor="blog-search"
+            className={styles.resultCount}
+            aria-atomic="true"
           >
-            Clear
-          </button>
+            {filteredPosts.length}{" "}
+            {filteredPosts.length === 1 ? "article" : "articles"}
+          </output>
         </div>
-        <output
-          htmlFor="blog-search"
-          className={styles.resultCount}
-          aria-atomic="true"
-        >
-          {filteredPosts.length}{" "}
-          {filteredPosts.length === 1 ? "article" : "articles"}
-        </output>
-      </div>
+      ) : null}
       <ol
         className={styles.postList}
         id="posts"

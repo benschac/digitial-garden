@@ -11,10 +11,7 @@ const TweetUnavailable = () => (
 );
 
 export const ShortPosts = () => (
-  <section aria-labelledby="short-posts-heading" className="min-w-0">
-    <h2 id="short-posts-heading" className="m-0 text-xl font-medium">
-      Short posts
-    </h2>
+  <div className="min-w-0 w-full max-w-[42rem]">
     <div data-theme="light" data-prose-exclude>
       <Tweet
         id={tweetId}
@@ -28,5 +25,5 @@ export const ShortPosts = () => (
     >
       Read this post on X
     </a>
-  </section>
+  </div>
 );

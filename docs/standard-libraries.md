@@ -45,6 +45,7 @@ Refs must point to mounted elements when observation starts. If initialization i
 | Need | Existing owner |
 | --- | --- |
 | Styled reusable controls and typography | [`packages/ui/src/components`](../packages/ui/src/components), imported via `@personal-site/ui/components/*` |
+| Tabbed content | [`Tabs`](../packages/ui/src/components/tabs.tsx), imported via `@personal-site/ui/components/tabs`; Base UI owns selection, keyboard navigation, and panel visibility. |
 | Class merging | [`cn`](../packages/ui/src/lib/utils.ts), imported via `@personal-site/ui/lib/utils` |
 | Component variants | Existing Tailwind Variants (`tv`) conventions in shared UI; do not add it solely for long class lists |
 | Springs and motion values | Existing `motion/react` dependency; use the frame hook for imperative drawing rather than React state per frame |

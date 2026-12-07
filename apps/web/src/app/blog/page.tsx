@@ -4,6 +4,7 @@ import { Typography } from "@/components/page-typography";
 import { getBlogPosts } from "@/lib/content";
 
 import { BlogPostList } from "./blog-post-list";
+import { BlogTabs } from "./blog-tabs";
 import { BlogTransition } from "./blog-transition";
 import styles from "./index-styles";
 import { ShortPosts } from "./short-posts";
@@ -20,8 +21,8 @@ const BlogIndexPage = async () => {
   return (
     <BlogTransition view="index">
       <Typography as="main" variant="ui" className={styles.page}>
-        <a className={`${styles.link} ${styles.skipLink}`} href="#posts">
-          Skip to articles
+        <a className={`${styles.link} ${styles.skipLink}`} href="#post-types">
+          Skip to posts
         </a>
         <div className={styles.shell}>
           <div className={styles.layout}>
@@ -34,10 +35,10 @@ const BlogIndexPage = async () => {
                 Blog
               </Typography>
             </div>
-            <div className="grid min-w-0 gap-12">
-              <ShortPosts />
-              <BlogPostList posts={posts} />
-            </div>
+            <BlogTabs
+              articles={<BlogPostList posts={posts} />}
+              shortPosts={<ShortPosts />}
+            />
           </div>
         </div>
       </Typography>
