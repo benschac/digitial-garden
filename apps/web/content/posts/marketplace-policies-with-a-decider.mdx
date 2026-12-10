@@ -70,6 +70,59 @@ With the rules scattered, a change like that has to land in the cancellation cod
 
 **The rules were hard to see.** If someone asked what happens when the seller backs out while waiting on the buyer, the honest answer was "let me go read three files." I wanted the rules in one place, with types, so they'd be easy to reason about and easy to document.
 
+## Before and after at a glance
+
+Before getting into the pattern, here's the shape of the change. These sketches are simplified, but the structure is the point.
+
+Before, the cancel path and the inbox each read the same rows and worked out the rules on their own:
+
+<MermaidDiagram
+  title="Before: two copies of the rules"
+  source="flowchart TD; R[Thread and pickup rows] --> S[Cancel service checks statuses and works out who pays]; R --> U[Inbox checks the same statuses and picks a warning]; S --> L[Ledger writes]; U --> W[Warning Alice sees];"
+  description="The cancel service and the inbox each interpret the same rows, so a policy change has to land in both."
+/>
+
+```ts
+// Before (simplified): the cancel path decides what to charge
+async function backOut(threadId: string, userId: string) {
+  const thread = await loadThread(threadId);
+  if (thread.status === "scheduled" && !otherPersonHitCap(thread)) {
+    await chargeExtraCredit(userId);
+  }
+  // ...more status checks, ledger writes, and notifications
+}
+
+// Before (simplified): the inbox works out the same answer again
+const warning =
+  thread.status === "scheduled" && !otherPersonHitCap(thread)
+    ? "You'll lose two credits"
+    : "You'll keep your credit";
+```
+
+After, one module answers both questions, and everything else asks it:
+
+<MermaidDiagram
+  title="After: one set of rules, two callers"
+  source="flowchart TD; R[Thread and pickup rows] --> A[Policy adapter builds state]; A --> V[toActionView]; A --> D[decide]; V --> U[Inbox shows buttons and cost]; D --> P[Postgres applies events];"
+  description="The adapter builds one state. toActionView tells the inbox what Alice can do and what it costs. decide returns the events Postgres applies. Both use the same checks."
+/>
+
+```ts
+// After: before Alice taps, what do we tell her?
+const view = toActionView(state, "buyer", ctx);
+// view.creditOutcomeOnBackOut: "actor_forfeits_two_credits_compliant_released"
+
+// After: when she taps, what happens?
+const decision = decide(
+  state,
+  { type: "BuyerCancels" },
+  { ...ctx, actor: "buyer" }
+);
+// decision.events: MatchCancelled, two CreditConsumed, one CreditReleased
+```
+
+The rest of this post is about what's inside those two functions and how the events get to Postgres safely.
+
 ## Decide, evolve, react
 
 Chassaing's article gave me the shape I wanted. His examples are in F#, but the idea fits in a few TypeScript types.
@@ -615,6 +668,16 @@ The decider made the rules easier to see and test. It didn't solve these:
 - **Some checks happen twice.** The SQL function validates event reasons and roles again rather than trusting the payload. That's deliberate, but a new credit reason has to be added in both places.
 
 ## Wrapping up
+
+Here's what changed day to day:
+
+| Task | Before | After |
+| --- | --- | --- |
+| Change a backout rule | Update the cancel path, the inbox warning, and the countdown separately | Update `decide` and `toActionView` in one module, then their tests |
+| Test "the person who caused the impasse pays" | Create accounts, a thread, a pickup group, and balances, call the service, and read the ledger | Call `decide` with a state and check the events |
+| Show Alice the cost before she taps | Inbox code that could drift from what the server charged | An outcome the server computes with the same checks it uses to charge |
+| Answer "what happens if the seller backs out while waiting?" | Read three files | Find the row in the matrix and its case in `decide` |
+| Add a new event | Nothing points to the code that needs updating | TypeScript won't compile until `evolve` and `reactions` handle it |
 
 Alice's **Back out** button has three possible outcomes, and they depend on facts she can't see. The decider turns those facts into a short list of events we can read, test, show her ahead of time, and hand to Postgres to apply. It doesn't make the database work go away, and it was never meant to. It keeps the rules in one place, so changing the policy means changing one function and its tests. A new rule starts as a row in the matrix. After that, the compiler mostly tells you what's left: new events won't compile until `evolve` and `reactions` handle them, and new commands are rejected until `decide` has a case for them.
 
