@@ -1,0 +1,23 @@
+apps/web/src/app/blog/[slug]/article.module.css
+  s_2c494169d8af8e::t_abf8f1ad8a1c50 396
+  s_2c494169d8af8e::t_5e0d5453733e2e 415
+  s_2c494169d8af8e::t_659adf78c267d0 20-29,302,314,320,363,371,397-401,404,407-411,414,416,419-420
+apps/web/src/app/blog/prose.css
+  s_2c494169d8af8e::t_659adf78c267d0 20-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bf904154517be3c4247ca20ff3e0bbee62a2698",
+  "prompts": {},
+  "sessions": {
+    "s_2c494169d8af8e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2660e-6e1a-7951-9a78-9c7dc20af42f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
