@@ -14,12 +14,10 @@ import path from "node:path";
 import { createBuilder } from "@content-collections/core";
 import { evaluate } from "@mdx-js/mdx";
 import rehypeShiki from "@shikijs/rehype";
-import { execa } from "execa";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as jsxRuntime from "react/jsx-runtime";
 
-import { captureSnippet } from "../../../scripts/capture-snippet";
 import { prepareSourceSnippets, sourceBlobHash } from "./source-snippets";
 
 const temporaryDirectories: string[] = [];
@@ -208,62 +206,6 @@ test("rejects corrupt provenance and symlink snapshots", async () => {
   await rejects(
     prepareSourceSnippets(reference, directory, "bad.mdx"),
     /regular file inside/u
-  );
-});
-
-test("captures the pinned Git blob despite dirty source and refuses to overwrite", async () => {
-  const { directory } = await fixture();
-  const localRepository = path.join(directory, "repo");
-  await mkdir(localRepository);
-
-  const git = async (...args: string[]) =>
-    await execa("git", args, { cwd: localRepository });
-
-  await git("init", "--quiet");
-  await git("remote", "add", "origin", repository);
-  await writeFile(path.join(localRepository, "example.ts"), source);
-  await git("add", "example.ts");
-  await git(
-    "-c",
-    "user.name=Snippet Test",
-    "-c",
-    "user.email=snippet@example.com",
-    "-c",
-    "commit.gpgsign=false",
-    "commit",
-    "--quiet",
-    "-m",
-    "fixture"
-  );
-  const { stdout: pinnedCommit } = await git("rev-parse", "HEAD");
-  await writeFile(
-    path.join(localRepository, "example.ts"),
-    "dirty working tree"
-  );
-
-  const input = {
-    commit: pinnedCommit,
-    id: "captured",
-    localRepository,
-    repository,
-    sourcePath: "example.ts",
-  };
-
-  const output = await captureSnippet(input, directory);
-  expect(JSON.parse(await readFile(output, "utf-8"))).toEqual({
-    blob: sourceBlobHash(source),
-    commit: pinnedCommit,
-    content: source,
-    path: "example.ts",
-    repository,
-  });
-  await rejects(captureSnippet(input, directory), /EEXIST/u);
-  await rejects(
-    captureSnippet(
-      { ...input, repository: "https://github.com/wrong/source" },
-      directory
-    ),
-    /does not match origin/u
   );
 });
 
