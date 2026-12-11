@@ -1,0 +1,19 @@
+package.json
+  s_e716d089e5ebe4::t_258ccde56066ca 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1d931ad8ba0122fd82c7647815c4c318f506d0a",
+  "prompts": {},
+  "sessions": {
+    "s_e716d089e5ebe4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23851-3b34-7f80-b04a-1ce790575c60",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
