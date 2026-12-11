@@ -17,8 +17,9 @@
     --blog-leading-display: 0.9;
     --blog-leading-title: 1;
     --blog-leading-heading: 1.08;
-    --blog-leading-deck: 1.35;
-    --blog-leading-body: 1.55;
+    --blog-leading-deck: 1.4093;
+    --blog-leading-body: var(--blog-golden-ratio);
+    --blog-golden-ratio: 1.618034;
   }
 
   .ui-article-prose
