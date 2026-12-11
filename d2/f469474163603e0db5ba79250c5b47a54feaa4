@@ -1,0 +1,84 @@
+oxlint.config.mts
+  s_09bc0e6f6a633a::t_021bc84dedcf00 151
+apps/web/src/app/typography-design.tsx
+  s_84e3dc0b4cbd36::t_aaa00c44893351 1-35
+docs/xstate-effect-opportunities.md
+  s_09bc0e6f6a633a::t_3c53a9df665703 108,110
+docs/agent-sources.md
+  s_09bc0e6f6a633a::t_3c53a9df665703 100-102
+apps/web/src/app/editorial-font-switcher-styles.ts
+  s_09bc0e6f6a633a::t_807820ca29a88f 17-20
+apps/web/src/app/layout.tsx
+  s_84e3dc0b4cbd36::t_26943312e97423 13
+  s_84e3dc0b4cbd36::t_ba31816116f7b9 124-128
+docs/standard-libraries.md
+  s_09bc0e6f6a633a::t_3c53a9df665703 32,89
+agent-patterns/catalog.json
+  s_09bc0e6f6a633a::t_f389f15e9a8aa4 171
+  s_09bc0e6f6a633a::t_d45725c8568435 132-135,150-151,155,158,173-174,190-191,195
+docs/typography-inspector.md
+  s_2c494169d8af8e::t_808b6e06df1d8b 29,36
+  s_84e3dc0b4cbd36::t_eeadeae25d53bb 33,35
+  s_84e3dc0b4cbd36::t_0beb65f602f625 31
+  s_2c494169d8af8e::t_9e94d78be3be37 21,23
+  s_09bc0e6f6a633a::t_021bc84dedcf00 5,7,9,11,13,15,17,19,25,27,37-45
+  s_84e3dc0b4cbd36::t_166e273874f12b 3
+apps/web/src/app/typography-inspector-config.ts
+  s_2c494169d8af8e::t_9e94d78be3be37 1-2,19,33
+  s_09bc0e6f6a633a::t_7991eae26ccd41 25-26
+  s_09bc0e6f6a633a::t_128f123eb1fce8 22-24,27-28
+  s_09bc0e6f6a633a::t_807820ca29a88f 3-18,20-21,29-32
+apps/web/src/app/typography-design-context.tsx
+  s_84e3dc0b4cbd36::t_f6c980b6d47157 1-11,13-49
+  s_84e3dc0b4cbd36::t_76600b678d6b90 12
+apps/web/src/app/blog/[slug]/page.tsx
+  s_84e3dc0b4cbd36::t_c70dd2ffa2931d 8
+  s_84e3dc0b4cbd36::t_e84dde97dedfc2 98
+docs/effect-opportunities.md
+  s_09bc0e6f6a633a::t_3c53a9df665703 47
+docs/zod-to-effect-audit.md
+  s_09bc0e6f6a633a::t_3c53a9df665703 67
+docs/plans/asset-workflow/engineering-evidence.md
+  s_09bc0e6f6a633a::t_3c53a9df665703 57
+apps/web/src/app/editorial-font-switcher.tsx
+  s_84e3dc0b4cbd36::t_929aa1b6e20099 19
+  s_84e3dc0b4cbd36::t_b3af5b1f7ba83b 36
+  s_09bc0e6f6a633a::t_128f123eb1fce8 325
+  s_09bc0e6f6a633a::t_7f27a0eb1a73b2 7,20,23-25,43,116-117,198,322-324,326-330
+apps/web/package.json
+  s_09bc0e6f6a633a::t_9415b95226f0e6 52
+bun.lock
+  s_09bc0e6f6a633a::t_5b7741dd04648f 49,966-969,1024-1025
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d2f469474163603e0db5ba79250c5b47a54feaa4",
+  "prompts": {},
+  "sessions": {
+    "s_09bc0e6f6a633a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d5b8f777-40f4-4ceb-a58e-9eb0cd3e48d6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_2c494169d8af8e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2660e-6e1a-7951-9a78-9c7dc20af42f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_84e3dc0b4cbd36": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4301b6f6-cff7-4758-90e6-c31fbbcd37b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
