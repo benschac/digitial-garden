@@ -4,6 +4,7 @@ import {
   useAnimationFrame,
   useDocumentEvent,
 } from "@personal-site/react-hooks";
+import { TypographyInspector } from "agent-typography-inspector/react";
 import { ALargeSmall, RotateCcw, X } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import type { Variants } from "motion/react";
@@ -15,8 +16,12 @@ import { Typography, typographyVariants } from "@/components/page-typography";
 import { useEditorialFontPreference } from "./editorial-font-preference";
 import styles from "./editorial-font-switcher-styles";
 import { editorialFontOptions, entryFontOptions } from "./editorial-fonts";
-import { TypographyInspector } from "./typography-inspector";
+import { useTypographyDesign } from "./typography-design-context";
+import { typographyInspectorConfig } from "./typography-inspector-config";
 import { InspectorSelect } from "./typography-inspector-select";
+
+const inspectorComponents = { Select: InspectorSelect };
+const overlaysOff = { content: false, gaps: false };
 
 const panelVariants = {
   closed: {
@@ -28,14 +33,14 @@ const panelVariants = {
 } satisfies Variants;
 
 const TypographyPreview = ({ pathname }: { pathname: string }) => {
+  const design = useTypographyDesign();
   const displaySelectId = useId();
   const readingSelectId = useId();
   const entrySelectId = useId();
   const panelId = useId();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [contentOverlay, setContentOverlay] = useState(false);
-  const [spacingOverlay, setSpacingOverlay] = useState(false);
+  const [overlays, setOverlays] = useState(overlaysOff);
   const [previewRevision, setPreviewRevision] = useState(0);
   const [animatePanel, setAnimatePanel] = useState(true);
   const [animateInteraction, setAnimateInteraction] = useState(false);
@@ -108,9 +113,8 @@ const TypographyPreview = ({ pathname }: { pathname: string }) => {
     }
 
     event.preventDefault();
-    const enabled = !(contentOverlay && spacingOverlay);
-    setContentOverlay(enabled);
-    setSpacingOverlay(enabled);
+    const enabled = !(overlays.content && overlays.gaps);
+    setOverlays({ content: enabled, gaps: enabled });
 
     if (!isOpen) {
       setIsOpen(true);
@@ -191,8 +195,7 @@ const TypographyPreview = ({ pathname }: { pathname: string }) => {
                 aria-label="Reset preview"
                 title="Reset preview"
                 onClick={() => {
-                  setContentOverlay(false);
-                  setSpacingOverlay(false);
+                  setOverlays(overlaysOff);
                   setPreviewRevision((revision) => revision + 1);
                 }}
               >
@@ -316,11 +319,15 @@ const TypographyPreview = ({ pathname }: { pathname: string }) => {
             {isOpen && isArticle ? (
               <TypographyInspector
                 key={previewRevision}
-                pathname={pathname}
-                contentOverlay={contentOverlay}
-                onContentOverlayChange={setContentOverlay}
-                spacingOverlay={spacingOverlay}
-                onSpacingOverlayChange={setSpacingOverlay}
+                className={styles.inspector}
+                components={inspectorComponents}
+                config={typographyInspectorConfig}
+                design={design}
+                overlays={overlays}
+                refreshKey={`${displayFont}/${readingFont}`}
+                onOverlaysChange={(next) => {
+                  setOverlays({ content: next.content, gaps: next.gaps });
+                }}
               />
             ) : null}
           </div>

@@ -43,7 +43,6 @@ export default defineConfig({
         "**/apps/web/agent/lib/sample-db.ts",
         "**/apps/web/scripts/watch-wasm.ts",
         "**/apps/web/scripts/render-social-preview.tsx",
-        "**/apps/web/src/app/typography-metric-requests.ts",
         "**/apps/web/src/app/experiments/wasm-canvas/particle-initialization.ts",
         "**/apps/web/src/app/experiments/wasm-canvas/wasm-engine.ts",
         "**/apps/web/src/components/ai-elements/code-block-highlighting.ts",
@@ -62,8 +61,6 @@ export default defineConfig({
         "**/apps/web/scripts/dev-port.ts",
         "**/apps/web/scripts/social-preview-native.ts",
         "**/apps/web/src/app/_components/agent-chat-submission.ts",
-        "**/apps/web/src/app/article-content-overlay.tsx",
-        "**/apps/web/src/app/typography-inspector.tsx",
         "**/*.test.*",
       ],
       rules: {
@@ -151,12 +148,7 @@ export default defineConfig({
       rules: { "jsx-a11y/prefer-tag-over-role": "off" },
     },
     {
-      files: [
-        "**/apps/web/src/app/typography-inspector.tsx",
-        "**/apps/web/src/app/article-content-overlay.tsx",
-        "**/apps/web/src/app/article-rhythm-inspector.tsx",
-        "**/apps/web/src/app/experiments/forces/forces-experiment.tsx",
-      ],
+      files: ["**/apps/web/src/app/experiments/forces/forces-experiment.tsx"],
       rules: { "react/exhaustive-effect-dependencies": "off" },
     },
     {

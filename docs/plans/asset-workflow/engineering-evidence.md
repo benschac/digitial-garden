@@ -54,7 +54,7 @@ These files provide examples. They are not an existing implementation of the pro
 | [Social preview lifecycle](../../../apps/web/scripts/social-preview-lifecycle.ts) | App-owned workflow, native adapters, failures, and cleanup. | Do not copy its entire execution stack for file export. |
 | [Renderer lifecycle](../../../apps/web/src/app/experiments/wasm-canvas/renderer-lifecycle.ts) | Resource acquisition and release. | No GPU renderer is required for layered image preview. |
 | [Wet ink resources](../../../apps/web/src/app/wet-ink-resources.ts) | Replacement, rollback, and cleanup after supersession. | Reuse the behavior where appropriate, not renderer-specific code. |
-| [Typography metrics schema](../../../apps/web/src/app/typography-metrics-schema.ts) | Owning-domain Effect Schema. | Assets require their own validated shape. |
+| [Conversation scroll schema](../../../apps/web/src/components/ai-elements/conversation-scroll.ts) | Owning-domain Effect Schema. | Assets require their own validated shape. |
 | [Abortable React effect](../../../packages/react-hooks/src/use-abortable-effect.ts) | Browser lifetime and cancellation. | Browser cancellation does not establish remote cancellation. |
 
 Relevant archived lore includes `durable-work-needs-storage`, `replay-needs-stable-inputs`, `old-events-must-still-decode`, `retry-needs-idempotency`, `timeouts-bound-waiting`, `pure-cores-reduce-timelines`, and `schemas-define-the-boundary`. Resolve these through the pinned inventory rather than assuming a current archive path in this repository.

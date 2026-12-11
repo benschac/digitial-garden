@@ -10,6 +10,7 @@ import { EditorialFontPreference } from "./editorial-font-preference";
 import { EditorialFontSwitcher } from "./editorial-font-switcher";
 import { editorialFontPreferenceInitScript } from "./editorial-fonts";
 import { InteractionSounds } from "./interaction-sounds";
+import { TypographyDesignProvider } from "./typography-design-context";
 
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -120,9 +121,11 @@ const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => (
     <body style={{ position: "relative" }} suppressHydrationWarning>
       <div style={{ isolation: "isolate" }}>
         <EditorialFontPreference>
-          {children}
-          <InteractionSounds />
-          <EditorialFontSwitcher />
+          <TypographyDesignProvider>
+            {children}
+            <InteractionSounds />
+            <EditorialFontSwitcher />
+          </TypographyDesignProvider>
         </EditorialFontPreference>
       </div>
     </body>

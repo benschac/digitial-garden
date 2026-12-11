@@ -105,13 +105,9 @@ Register each resource immediately, settle command waiters on disconnect, observ
 
 Acceptance: missing font/browser/encoder, early browser exit, socket disconnect, malformed response, frame-write failure, encoder failure, interruption and exactly-once cleanup. Do not run the real exporter merely to audit it: it writes generated public assets.
 
-### A4. Coalesce typography requests — medium, Effect
+### A4. Coalesce typography requests — closed
 
-Owners: [`typography-inspector-measurements.ts`](../apps/web/src/app/typography-inspector-measurements.ts) at 27, 63, 120 and 134; [`typography-inspector.tsx`](../apps/web/src/app/typography-inspector.tsx) at 126; [`article-content-overlay.tsx`](../apps/web/src/app/article-content-overlay.tsx) at 281.
-
-The shared cache stores completed metrics; each caller maintains a separate in-flight map. Simultaneous inspector/overlay requests can duplicate the same asset fetch. Move request/decode work into one app-owned service/cache keyed by resolved asset. Keep DOM selection and measurement synchronous and retain existing Schema decoding.
-
-This is a design improvement, not demonstrated user-visible breakage. Choose capacity from asset cardinality and preserve development freshness. One canceled subscriber must not invalidate another subscriber's work. Failed loads should remain retryable; exact metrics and `verified:false` fallback must remain distinct. Test these properties plus rapid route/font changes before considering an additional inspection state machine.
+The typography inspector moved to the `agent-typography-inspector` package, which reads font metrics from the browser and makes no metric requests. Nothing remains to coalesce in this repository.
 
 ### A5. Tighten wet-ink allocation ownership — medium, Effect
 
@@ -131,8 +127,6 @@ These are alternatives or incremental extensions, not a cumulative requirement t
 | B2 / medium | `components/mdx/animated-diagram.tsx:37–136` | Effect initialization/ownership for fetch, imports, player and observers; optional typed document boundary using Giotto's actual format. | Current cleanup exists; no proven leak. Test restart, unmount during imports/highlighting, partial player attachment, malformed data and exactly-once disposal. Keep caption and optional highlighting fallback. |
 | B3 / medium-low | `components/mdx/article-code-theme.ts:12–46` | Bounded Effect token cache and explicit highlighter lifetime. | Initialization already coalesces and resets rejection; source inputs are finite/authored. Establish growth before prioritizing. Keep article language/theme separate from chat. |
 | B4 / medium-low | `lib/content/collection.ts:27,48`, `source.ts:19`, `validate-mdx.ts:106` | Typed Effect pipeline for validation, filesystem checks and compilation; run at Content Collections Promise callbacks. | Keep validation before compilation, filename diagnostics and missing-compiled-file checks. Never retry invalid authored content. Pure registry/metadata calculations stay plain. |
-| B5 / low | `app/api/typography-metrics/route.ts:13` | Typed filesystem/font extraction failures, mapped to existing Next responses. | Development-only; preserve production 404, name allowlist and realpath containment. Existing endpoint tests already verify traversal/symlink restrictions. No new HTTP server needed. |
-| B6 / low | `scripts/prepare-typography-metrics.mjs:6` | Effect batch with typed per-font failures and bounded concurrency if font volume warrants it. | Current fixed asset set uses `Promise.all`; no demonstrated overload. Measure before choosing concurrency. Keep Next's build hook and fail build on broken required assets. |
 | B7 / conditional | `app/experiments/wasm-canvas/wasm-engine.ts:97` | Effect cache for immutable WASM bytes/compiled module. | Measure repeated compilation first. Instantiate fresh mutable memory per caller; preserve failure expiry and independent consumer cancellation. |
 | B8 / conditional | `components/ai-elements/prompt-input.tsx:82,417` | Effect-owned screenshot media/video/encoding lifecycle; optionally choosing/capturing/encoding/attached states. | Exported screenshot action has no current app caller. Browser permission cannot be canceled by interrupting a fiber; late streams still need track disposal. |
 | B9 / conditional | `scripts/watch-wasm-lifecycle.ts:98–117` | Extend existing Effect process ownership; XState only if observable build/recovery modes are added. | Already tested serial queue and shutdown. Direct child kill followed by unbounded exit wait is an explicit limit; descendant termination/escalation requires native adapter proof and a chosen policy, not another queue. |

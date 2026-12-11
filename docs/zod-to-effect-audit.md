@@ -64,12 +64,7 @@ Recommendation: retain the adapter and its integration test. Passing an Effect s
 
 ### Typography metrics JSON
 
-- Owner: `apps/web/src/app/typography-metrics-schema.ts:3`, `typographyMetricsSchema`; decoder at `:20`.
-- Consumer: `apps/web/src/app/typography-inspector-measurements.ts:131` decodes external JSON before caching and using metrics.
-- Behavior: validates string fields, finite measurements, positive `unitsPerEm`, and a nonempty source. `category` is optional.
-- Verification: `apps/web/src/app/typography-metrics-schema.test.ts` covers valid metrics, invalid units, and non-finite measurements.
-
-Recommendation: keep the existing Effect decoder. No Zod replacement remains.
+Removed. The typography inspector moved to the `agent-typography-inspector` package, which reads metrics from the browser, so this repository no longer decodes metrics JSON.
 
 ### Persisted conversation scroll state
 
@@ -155,7 +150,6 @@ The coordinator ran the existing boundary suites from `apps/web`:
 
 ```sh
 bun test src/lib/content/source.test.ts agent/lib/run-sql.test.ts \
-  src/app/typography-metrics-schema.test.ts \
   src/components/ai-elements/conversation-scroll.test.ts \
   src/app/experiments/wasm-canvas/wasm-engine.test.ts
 ```

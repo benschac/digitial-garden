@@ -14,6 +14,10 @@ const styles = {
     "cursor-pointer hover:border-current",
     "focus-visible:outline-3 focus-visible:outline-current focus-visible:outline-offset-2"
   ),
+  inspector: cn(
+    "col-span-full w-full min-w-0 py-3",
+    "border-t border-[color-mix(in_srgb,currentColor_20%,transparent)]"
+  ),
   label: "text-[var(--color-editorial-muted)]",
   launcher: "flex items-center gap-[0.65rem] hidden:hidden",
   select: cn(

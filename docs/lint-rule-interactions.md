@@ -37,8 +37,6 @@ Native Promise recovery is permitted outside recognized Effect callbacks in thes
 | --- | --- |
 | `apps/web/scripts/dev-port.ts` | Drain the aborted Node socket-listening Promise after synchronous listen failure. |
 | `apps/web/scripts/social-preview-native.ts` | Poll Chromium's DevToolsActivePort file while the external process starts. |
-| `apps/web/src/app/article-content-overlay.tsx` | Handle unavailable font resolution in React's DOM measurement lifecycle. |
-| `apps/web/src/app/typography-inspector.tsx` | Handle unavailable font resolution in the inspector lifecycle. |
 | `apps/web/src/app/_components/agent-chat-submission.ts` | Settle Eve UI startup on either Promise outcome. |
 
 Test harnesses have the same boundary allowance. Even those files reject native recovery lexically inside recognized Effect constructors/operators, including gen, named fn, and map callbacks. Future boundary additions require an owning API and an accepted/rejected fixture. Whole-file exceptions do not prove every future function in that file is an appropriate boundary.

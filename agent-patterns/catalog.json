@@ -129,8 +129,10 @@
       "waiter",
       "HTTP"
     ],
-    "decision": "Reuse the typography request owner for metrics. Preserve per-consumer cancellation and its pending-only policy. Search pinned HTTP capabilities before extending the transport.",
-    "owners": ["apps/web/src/app/typography-metric-requests.ts"],
+    "decision": "Share concurrent work through an Effect Cache owned by the feature, as chat highlighting does. Keep successes by policy, never retain failures, and keep one caller's cancellation from affecting another. Search pinned HTTP capabilities before adding a transport.",
+    "owners": [
+      "apps/web/src/components/ai-elements/code-block-highlighting.ts"
+    ],
     "sources": [
       {
         "name": "effect",
@@ -145,14 +147,15 @@
     "checks": [
       {
         "kind": "behavior",
-        "path": "apps/web/src/app/typography-metric-requests.test.ts",
-        "claim": "Exercises sharing, cancellation and retry behavior for metrics requests."
+        "path": "apps/web/src/components/ai-elements/code-block-highlighting.test.ts",
+        "claim": "Exercises coalescing of concurrent callers, retry after failure, capacity eviction and unsubscribing one caller without cancelling another."
       }
     ],
     "exceptions": [
-      "This owner uses an injected Promise fetch contract; it is not a universal HTTP adapter."
+      "This owner wraps an injected Promise initializer; it is not an HTTP adapter."
     ],
     "gaps": [
+      "No owner currently shares HTTP requests; aborting a transport when the final waiter leaves is unverified since the typography metrics owner moved out of this repository.",
       "Provider behavior and other cache policies require separate checks."
     ],
     "related": ["validated-input", "resource-ownership"]
@@ -165,10 +168,10 @@
       "decode",
       "external data",
       "validation",
-      "font metrics"
+      "stored state"
     ],
-    "decision": "Decode external metrics before they reach measurement or caches. Reuse the owning schema and preserve finite-number and positive-units constraints.",
-    "owners": ["apps/web/src/app/typography-metrics-schema.ts"],
+    "decision": "Decode external values with the owning domain's schema before application use, as stored scroll state is. Preserve finite-number and range constraints.",
+    "owners": ["apps/web/src/components/ai-elements/conversation-scroll.ts"],
     "sources": [
       {
         "name": "effect",
@@ -184,12 +187,12 @@
     "checks": [
       {
         "kind": "behavior",
-        "path": "apps/web/src/app/typography-metrics-schema.test.ts",
-        "claim": "Checks acceptance and rejection of metric payloads."
+        "path": "apps/web/src/components/ai-elements/conversation-scroll.test.ts",
+        "claim": "Checks acceptance of finite nonnegative positions and rejection of absent, malformed and inaccessible stored data."
       }
     ],
     "exceptions": [
-      "Other domains need their own schema rather than reuse of the metrics shape."
+      "Other domains need their own schema rather than reuse of the scroll shape."
     ],
     "gaps": ["Changes to Schema APIs require the source lookup workflow."],
     "related": ["shared-requests", "typed-failures"]
@@ -200,7 +203,6 @@
     "concerns": ["error", "tagged error", "failure", "cause", "recovery"],
     "decision": "Retain failure stage and cause in the owning adapter; recover only the failures the application can handle. Use the installed tagged-error conventions.",
     "owners": [
-      "apps/web/src/app/typography-metric-requests.ts",
       "apps/web/scripts/social-preview-lifecycle.ts",
       "apps/web/src/components/ai-elements/code-block-highlighting.ts",
       "apps/web/src/components/mdx/animated-diagram-lifecycle.ts",
@@ -224,11 +226,6 @@
         "kind": "lint",
         "path": "scripts/rule-coverage.test.mjs",
         "claim": "Exercises the configured manual tagged comparison rejection."
-      },
-      {
-        "kind": "behavior",
-        "path": "apps/web/src/app/typography-metric-requests.test.ts",
-        "claim": "Exercises request failures through the application owner."
       },
       {
         "kind": "lint",

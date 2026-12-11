@@ -112,7 +112,6 @@
         "!**/*.test.*",
         "next.config.mjs",
         "content-collections.ts",
-        "scripts/prepare-typography-metrics.mjs",
         "package.json",
         "tsconfig.json",
         ".env*"

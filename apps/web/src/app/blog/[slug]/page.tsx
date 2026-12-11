@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 
 import { ParticleHeaderBackground } from "@/app/experiments/wasm-canvas/particle-header-background";
+import { ArticleTypographyDesign } from "@/app/typography-design";
 import { Typography, typographyVariants } from "@/components/page-typography";
 import {
   getAdjacentPosts,
@@ -94,6 +95,7 @@ const BlogPostPage = async ({ params }: BlogPostPageProps) => {
   return (
     <BlogTransition key={slug} name="blog-post-page" view="article">
       <Typography as="main" variant="ui" className={styles.page}>
+        <ArticleTypographyDesign />
         <ArticleSurface slug={post.slug} className={styles.surface} expanded />
         {!hasLandscapeHeader && (
           <nav

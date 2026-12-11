@@ -3,14 +3,9 @@ import createMDX from "@next/mdx";
 import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 import { withEve } from "eve/next";
 
-import { prepareTypographyMetrics } from "./scripts/prepare-typography-metrics.mjs";
-
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
-  compiler: {
-    runAfterProductionCompile: prepareTypographyMetrics,
-  },
   experimental: {
     agentUpgrade: "security",
     // Restored production caches have served obsolete PostCSS output.
